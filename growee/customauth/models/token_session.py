@@ -8,10 +8,10 @@ from growee.users.models import User
 
 class TokenSessionManager(models.Manager):
     def create(self, user, ip_address, user_agent, **kwargs):
-        token_key = create_token_key()
+        if not kwargs.get("token_key"):
+            kwargs["token_key"] = create_token_key()
 
         return super().create(
-            token_key=token_key,
             user=user,
             ip_address=ip_address,
             user_agent=user_agent,
