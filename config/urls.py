@@ -18,8 +18,6 @@ urlpatterns = [
     ),
     # Django Admin, use {% url 'admin:index' %}
     path(settings.ADMIN_URL, admin.site.urls),
-    # User management
-    path("users/", include("growee.users.urls", namespace="users")),
     # Your stuff: custom urls includes go here
     # ...
     # Media files

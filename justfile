@@ -1,7 +1,7 @@
 export COMPOSE_FILE := "docker-compose.local.yml"
 
 ## Just does not yet manage signals for subprocesses reliably, which can lead to unexpected behavior.
-## Exercise caution before expanding its usage in production environments. 
+## Exercise caution before expanding its usage in production environments.
 ## For more information, see https://github.com/casey/just/issues/2473 .
 
 
@@ -32,6 +32,10 @@ prune *args:
 # logs: View container logs
 logs *args:
     @docker compose logs -f {{args}}
+
+# tests: Run pytest
+test *args:
+    @docker compose run --rm django pytest {{args}}
 
 # manage: Executes `manage.py` command.
 manage +args:
