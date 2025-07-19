@@ -20,7 +20,6 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     # User management
     path("users/", include("growee.users.urls", namespace="users")),
-    path("accounts/", include("allauth.urls")),
     # Your stuff: custom urls includes go here
     # ...
     # Media files
@@ -34,7 +33,6 @@ if settings.DEBUG:
 urlpatterns += [
     # API base url
     path("api/", include("config.api_router")),
-
     # Schema ans Swagger docs
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path(
