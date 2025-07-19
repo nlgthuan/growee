@@ -2,6 +2,7 @@
 """Base settings to build other settings files upon."""
 
 import ssl
+from datetime import timedelta
 from pathlib import Path
 
 import environ
@@ -323,3 +324,7 @@ SPECTACULAR_SETTINGS = {
 }
 # Your stuff...
 # ------------------------------------------------------------------------------
+
+# Authentication Token Session
+# ------------------------------------------------------------------------------
+TOKEN_SESSION_TTL = timedelta(days=30)
